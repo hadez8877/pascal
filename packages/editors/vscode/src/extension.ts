@@ -15,7 +15,6 @@ export async function activate(context: vscode.ExtensionContext) {
 
 	await rememberInstalledVersion(context);
 
-	// activate commands
 	activateCustomizers(context);
 
 	context.subscriptions.push(
