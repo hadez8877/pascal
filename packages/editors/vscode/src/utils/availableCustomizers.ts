@@ -13,6 +13,7 @@ function getScopes(name: string): string[] {
 
 function applyFontStyle(themes: ThemeData[], name: string, fontStyle: FontStyle) {
 	const scope = getScopes(name);
+	if (scope.length === 0) return;
 
 	for (const theme of themes) {
 		theme.content.tokenColors ??= [];

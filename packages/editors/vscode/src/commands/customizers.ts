@@ -9,7 +9,7 @@ export function activate(context: vscode.ExtensionContext) {
 		context.subscriptions.push(
 			vscode.commands.registerCommand(`pascal.${name}`, async () => {
 				const runtimeConfig = vscode.workspace.getConfiguration('pascal');
-				const newValue = runtimeConfig.get<boolean>(configId) === false;
+				const newValue = !runtimeConfig.get<boolean>(configId);
 
 				await runtimeConfig.update(configId, newValue, vscode.ConfigurationTarget.Global);
 			})
