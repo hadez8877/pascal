@@ -54,8 +54,8 @@ jobs:
           # Note: pnpm install after versioning is necessary to refresh lockfile
           version-script: pnpm run version
           publish-script: pnpm exec changeset publish
-          commit-message: '[ci] release'
-          pr-title: '[ci] release'
+          commit-message: "[ci] release"
+          pr-title: "[ci] release"
           github-token: ${{ steps.commiter.outputs.token }}
 
       # Outputs a list of package.json version bumps in commits with the "[ci] release"
@@ -133,7 +133,7 @@ jobs:
             fi
             echo "npm install failed (attempt $attempt), retrying..."
           done
-  
+
       - name: Publish to OpenVSX
         if: steps.release.outputs.has_vscode == 'true'
         working-directory: ./packages/editors/vscode

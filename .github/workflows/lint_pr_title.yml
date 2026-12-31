@@ -37,7 +37,7 @@ jobs:
             test
             types
           # Scopes are not allowed.
-          scopes: ''
+          scopes: ""
           # Configure additional validation for the subject based on a regex.
           # Ensures that the subject starts with a lowercase character.
           subjectPattern: ^[a-z].*$

@@ -2,8 +2,8 @@ name: Format
 
 on:
   workflow_dispatch:
-  push: 
-    branches: 
+  push:
+    branches:
       - main
 
 jobs:
@@ -17,12 +17,12 @@ jobs:
         with:
           ref: ${{ github.head_ref }}
 
-      -  name: Setup git commiter
-         id: commiter
-         uses: ./.github/actions/setup-git-commiter
-         with:
-           pascal-client-id: ${{ vars.PASCAL_CLIENT_ID }}
-           pascal-app-secret: ${{ secrets.PASCAL_APP_SECRET }}
+      - name: Setup git commiter
+        id: commiter
+        uses: ./.github/actions/setup-git-commiter
+        with:
+          pascal-client-id: ${{ vars.PASCAL_CLIENT_ID }}
+          pascal-app-secret: ${{ secrets.PASCAL_APP_SECRET }}
 
       - name: setup PNPM
         uses: ./.github/actions/setup-pnpm

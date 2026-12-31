@@ -1,24 +1,24 @@
-name: 'Setup Git Committer'
-description: 'Create app token and configure git user'
+name: "Setup Git Committer"
+description: "Create app token and configure git user"
 
 inputs:
   pascal-client-id:
-    description: 'Pascal GitHub Client ID'
+    description: "Pascal GitHub Client ID"
     required: true
   pascal-app-secret:
-    description: 'Pascal GitHub App private key'
+    description: "Pascal GitHub App private key"
     required: true
 
 outputs:
   token:
-    description: 'GitHub App token'
+    description: "GitHub App token"
     value: ${{ steps.apptoken.outputs.token }}
   app-slug:
-    description: 'GitHub App slug'
+    description: "GitHub App slug"
     value: ${{ steps.apptoken.outputs.app-slug }}
 
 runs:
-  using: 'composite'
+  using: "composite"
 
   steps:
     - name: Create app token
