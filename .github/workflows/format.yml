@@ -1,0 +1,45 @@
+name: Format
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  format:
+    if: ${{ github.repository_owner == 'hadez8877' }}
+    runs-on: ubuntu-latest
+    env:
+      NODE_OPTIONS: "--max_old_space_size=4096"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.head_ref }}
+
+      - name: Setup git commiter
+        id: commiter
+        uses: ./.github/actions/setup-git-commiter
+        with:
+          pascal-client-id: ${{ vars.PASCAL_CLIENT_ID }}
+          pascal-app-secret: ${{ secrets.PASCAL_APP_SECRET }}
+
+      - name: setup PNPM
+        uses: ./.github/actions/setup-pnpm
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+
+      - name: Format code
+        run: pnpm run format
+
+      - name: Commit changes
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
+        with:
+          commit_message: "[ci] format"
+          branch: ${{ github.head_ref }}
+          commit_user_name: ${{ steps.commiter.outputs.app-slug }}[bot]
+          commit_user_email: ${{ steps.commiter.outputs.app-slug }}[bot]@users.noreply.github.com
+          commit_author: ${{ github.event.commits[0].author.name }} <${{ github.actor }}@users.noreply.github.com>
