@@ -1,5 +1,11 @@
 # pascal-vscode
 
+## 0.2.1
+
+### Patch Changes
+
+- [`be79a53`](https://github.com/hadez8877/pascal/commit/be79a5313f69ff1e61ada0a06fdbbc906d2f48cf) Thanks [@hadez8877](https://github.com/hadez8877)! - Fixes bold/italic toggling when unset, skips empty scope rules, and enables Open VSX trusted publishing
+
 ## 0.2.0
 
 ### Minor Changes
